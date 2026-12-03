@@ -41,64 +41,338 @@ app.get('/', (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messenger Playwright Auto Tool (With E2EE PIN)</title>
+    <title>Messenger Auto Bot Dashboard</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f0f12; color: #e1e1e6; padding: 20px; margin: 0; }
-        .container { max-width: 650px; margin: 0 auto; background: #18181b; padding: 25px; border-radius: 12px; border: 1px solid #27272a; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        h2 { text-align: center; color: #0084ff; margin-bottom: 20px; }
-        label { font-weight: 600; margin-top: 15px; display: block; color: #a1a1aa; font-size: 14px; }
-        input, textarea { width: 100%; padding: 10px; margin-top: 6px; border-radius: 6px; border: 1px solid #3f3f46; background: #27272a; color: #fff; box-sizing: border-box; }
-        textarea { height: 90px; }
-        .btn-start { background: #0084ff; color: white; width: 100%; margin-top: 20px; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; }
-        .btn-stop { background: #ef4444; color: white; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        .stop-box { margin-top: 25px; padding-top: 15px; border-top: 1px solid #27272a; display: flex; gap: 10px; }
-        #logBox { margin-top: 20px; background: #09090b; padding: 12px; height: 180px; overflow-y: auto; border-radius: 6px; font-family: monospace; font-size: 12px; border: 1px solid #27272a; color: #22c55e; }
-        .task-badge { background: #27272a; color: #0084ff; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image:
+                linear-gradient(135deg, rgba(8, 8, 15, 0.88), rgba(20, 10, 35, 0.88)),
+                url('https://i.ibb.co/KjtjBDRP/file-00000000f49c821197fdc7fcda40847d.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #e1e1e6;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            background: rgba(15, 15, 25, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.25), 0 0 60px rgba(236, 72, 153, 0.12);
+        }
+        h2 {
+            text-align: center;
+            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899, #f59e0b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 22px;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        label {
+            font-weight: 700;
+            margin-top: 15px;
+            display: block;
+            color: #c084fc;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(39, 39, 58, 0.65);
+            color: #fff;
+            box-sizing: border-box;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+            background: rgba(39, 39, 58, 0.9);
+        }
+        textarea { height: 90px; resize: vertical; }
+        input[type="file"] { padding: 8px; cursor: pointer; }
+        input[type="file"]::file-selector-button {
+            background: linear-gradient(90deg, #0084ff, #a855f7);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-right: 12px;
+        }
+        .btn-start {
+            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899);
+            background-size: 200% auto;
+            color: white;
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 24px rgba(168, 85, 247, 0.4);
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            background-position: right center;
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.5);
+        }
+        .btn-stop {
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+        .btn-stop:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5); }
+        .stop-box {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(139, 92, 246, 0.25);
+            display: flex;
+            gap: 10px;
+        }
+        .stop-box input { margin-top: 0; flex: 1; }
+
+        /* Stats Panel */
+        .stats-panel {
+            display: none;
+            margin-top: 22px;
+            padding: 16px;
+            background: rgba(168, 85, 247, 0.07);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .stats-panel.active { display: grid; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(0, 132, 255, 0.13), rgba(168, 85, 247, 0.13));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 12px 14px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s;
+        }
+        .stat-card:hover { transform: translateY(-2px); }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899);
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #38bdf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: break-all;
+            line-height: 1.2;
+        }
+        .stat-value.small { font-size: 13px; }
+        .stat-value.green { background: linear-gradient(90deg, #22c55e, #4ade80); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-value.red { background: linear-gradient(90deg, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-value.orange { background: linear-gradient(90deg, #f59e0b, #fbbf24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            margin-right: 6px;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse 1.2s infinite;
+            vertical-align: middle;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        #logBox {
+            margin-top: 18px;
+            background: rgba(5, 5, 10, 0.92);
+            padding: 14px;
+            height: 200px;
+            overflow-y: auto;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.05);
+        }
+        #logBox::-webkit-scrollbar { width: 6px; }
+        #logBox::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7, #ec4899); border-radius: 3px; }
+        #logBox::-webkit-scrollbar-track { background: transparent; }
+
+        .task-badge {
+            background: linear-gradient(90deg, #0084ff, #a855f7);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 12px rgba(168, 85, 247, 0.5);
+        }
+        .log-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .log-label label { margin: 0; }
+        .header-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #52525b;
+            letter-spacing: 1px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Messenger E2EE Bot Dashboard</h2>
-        
+        <div class="header-line">
+            <h2>🚀 Messenger Auto Bot</h2>
+        </div>
+
         <form id="botForm">
-            <label>Messenger.com Cookie String:</label>
+            <label>🍪 Messenger Cookie String</label>
             <textarea id="cookies" placeholder="c_user=...; xs=...; datr=...;" required></textarea>
 
-            <label>Target UID / Thread ID:</label>
+            <label>🎯 Target UID / Group ID</label>
             <input type="text" id="threadId" placeholder="e.g. 1000XXXXXXXXX ya Group ID" required>
 
-            <label>E2EE 6-Digit PIN (Optional / If required by Meta):</label>
+            <label>🔐 E2EE 6-Digit PIN (Optional)</label>
             <input type="password" id="e2eePin" placeholder="e.g. 123456">
 
-            <label>Message Prefix (Optional):</label>
+            <label>✍️ Message Prefix (Optional)</label>
             <input type="text" id="prefix" placeholder="e.g. [DevilX]">
 
-            <label>Messages (.txt File Choose Karein):</label>
+            <label>📄 Messages (.txt File Choose Karein)</label>
             <input type="file" id="msgFile" accept=".txt" required>
 
-            <label>Delay (In Seconds):</label>
+            <label>⏱️ Delay (In Seconds)</label>
             <input type="number" id="delay" value="30" min="5" required>
 
-            <button type="button" class="btn-start" onclick="startTask()">START TASK</button>
+            <button type="button" class="btn-start" onclick="startTask()">▶ START TASK</button>
         </form>
 
         <div class="stop-box">
             <input type="text" id="stopTaskId" placeholder="Enter Task ID to stop (e.g. TASK-123456)">
-            <button type="button" class="btn-stop" onclick="stopTask()">STOP TASK</button>
+            <button type="button" class="btn-stop" onclick="stopTask()">⏹ STOP</button>
         </div>
 
-        <label>Active Task Log (<span id="currentTaskId">No Task Running</span>):</label>
+        <!-- Live Stats Panel -->
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-card">
+                <div class="stat-label">Task ID</div>
+                <div class="stat-value small" id="sTaskId">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Target UID / Group</div>
+                <div class="stat-value small" id="sUid">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⏱ Elapsed Time</div>
+                <div class="stat-value orange" id="sElapsed">00:00:00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📨 Messages Sent</div>
+                <div class="stat-value green" id="sSent">0 / 0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⏳ Delay / Message</div>
+                <div class="stat-value" id="sDelay">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">📊 Status</div>
+                <div class="stat-value green" id="sStatus">—</div>
+            </div>
+        </div>
+
+        <div class="log-label">
+            <label>📋 Active Task Log</label>
+            <span id="currentTaskId" style="font-size:12px;color:#a1a1aa;">No Task Running</span>
+        </div>
         <div id="logBox">Waiting for input...</div>
+
+        <div class="footer">POWERED BY PLAYWRIGHT · v2.0</div>
     </div>
 
     <script>
         let activeTaskId = null;
         let pollInterval = null;
+        let elapsedInterval = null;
+        let taskStartTime = null;
+        let isStopped = false;
 
-        function log(msg) {
-            const logBox = document.getElementById('logBox');
-            logBox.innerHTML += '<div>[' + new Date().toLocaleTimeString() + '] ' + msg + '</div>';
-            logBox.scrollTop = logBox.scrollHeight;
+        function formatTime(sec) {
+            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return h + ':' + m + ':' + s;
+        }
+
+        function tickElapsed() {
+            if (!taskStartTime || isStopped) return;
+            const sec = Math.floor((Date.now() - taskStartTime) / 1000);
+            document.getElementById('sElapsed').textContent = formatTime(sec);
         }
 
         async function startTask() {
@@ -123,8 +397,6 @@ app.get('/', (req, res) => {
                 return;
             }
 
-            log("Task initializing...");
-
             const response = await fetch('/api/start', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -134,12 +406,25 @@ app.get('/', (req, res) => {
             const data = await response.json();
             if (data.success) {
                 activeTaskId = data.taskId;
+                taskStartTime = Date.now();
+                isStopped = false;
+
                 document.getElementById('currentTaskId').innerHTML = '<span class="task-badge">' + activeTaskId + '</span>';
                 document.getElementById('stopTaskId').value = activeTaskId;
-                log("Generated Task ID: " + activeTaskId);
-                
+
+                document.getElementById('sTaskId').textContent = activeTaskId;
+                document.getElementById('sUid').textContent = threadId;
+                document.getElementById('sSent').textContent = '0 / ' + messages.length;
+                document.getElementById('sDelay').textContent = delay + 's';
+                document.getElementById('sStatus').textContent = 'RUNNING';
+                document.getElementById('sStatus').className = 'stat-value green';
+                document.getElementById('sElapsed').textContent = '00:00:00';
+                document.getElementById('statsPanel').classList.add('active');
+
                 if(pollInterval) clearInterval(pollInterval);
+                if(elapsedInterval) clearInterval(elapsedInterval);
                 pollInterval = setInterval(fetchLogs, 2000);
+                elapsedInterval = setInterval(tickElapsed, 1000);
             } else {
                 alert("Task Start Nahi Ho Payi!");
             }
@@ -153,6 +438,14 @@ app.get('/', (req, res) => {
                 const logBox = document.getElementById('logBox');
                 logBox.innerHTML = data.logs.map(l => '<div>' + l + '</div>').join('');
                 logBox.scrollTop = logBox.scrollHeight;
+            }
+            if (data.stats) {
+                document.getElementById('sSent').textContent = data.stats.sent + ' / ' + data.stats.total;
+                if (!data.stats.isRunning && !isStopped) {
+                    isStopped = true;
+                    document.getElementById('sStatus').textContent = 'STOPPED';
+                    document.getElementById('sStatus').className = 'stat-value red';
+                }
             }
         }
 
@@ -170,10 +463,14 @@ app.get('/', (req, res) => {
             });
 
             const data = await response.json();
-            log(data.message);
             if (taskId === activeTaskId) {
                 clearInterval(pollInterval);
+                clearInterval(elapsedInterval);
+                isStopped = true;
+                document.getElementById('sStatus').textContent = 'STOPPED';
+                document.getElementById('sStatus').className = 'stat-value red';
             }
+            alert(data.message);
         }
     </script>
 </body>
@@ -185,7 +482,7 @@ app.get('/', (req, res) => {
 
 app.post('/api/start', async (req, res) => {
     const { cookies, threadId, e2eePin, prefix, messages, delay } = req.body;
-    
+
     const taskId = "TASK-" + Math.floor(100000 + Math.random() * 900000);
 
     const taskData = {
@@ -193,7 +490,11 @@ app.post('/api/start', async (req, res) => {
         isRunning: true,
         logs: [`[${new Date().toLocaleTimeString()}] Task Initialized. ID: ${taskId}`],
         browser: null,
-        context: null
+        context: null,
+        startTime: Date.now(),
+        messagesSent: 0,
+        targetThreadId: threadId,
+        totalMessages: messages.length
     };
 
     activeTasks.set(taskId, taskData);
@@ -209,7 +510,7 @@ async function runPlaywrightBot(taskId, cookiesStr, threadId, e2eePin, prefix, m
 
     try {
         task.logs.push(`[${new Date().toLocaleTimeString()}] Launching Browser Engine...`);
-        
+
         const browser = await chromium.launch({
             headless: true,
             args: [
@@ -245,14 +546,13 @@ async function runPlaywrightBot(taskId, cookiesStr, threadId, e2eePin, prefix, m
             try {
                 const pinSelector = 'input[type="password"], input[aria-label*="PIN"], input[placeholder*="PIN"]';
                 const pinInput = await page.waitForSelector(pinSelector, { timeout: 8000 }).catch(() => null);
-                
+
                 if (pinInput) {
                     task.logs.push(`[INFO] E2EE PIN Prompt detected. Entering PIN...`);
                     await pinInput.click();
                     await pinInput.fill(e2eePin);
                     await page.keyboard.press('Enter');
 
-                    // Button Click Fallback
                     const submitBtn = await page.$('button[type="submit"], div[role="button"]:has-text("Continue"), div[role="button"]:has-text("Submit")').catch(() => null);
                     if (submitBtn) await submitBtn.click();
 
@@ -313,7 +613,8 @@ async function runPlaywrightBot(taskId, cookiesStr, threadId, e2eePin, prefix, m
                 await page.keyboard.type(finalPayload, { delay: 35 });
                 await page.keyboard.press('Enter');
 
-                task.logs.push(`[SUCCESS] Message Sent: "${finalPayload}"`);
+                task.messagesSent++;
+                task.logs.push(`[SUCCESS] Message #${task.messagesSent} Sent: "${finalPayload}"`);
             } catch (err) {
                 task.logs.push(`[ERROR] Failed to send message: ${err.message}`);
             }
@@ -350,8 +651,17 @@ app.get('/api/screenshot/:taskId', (req, res) => {
 
 app.get('/api/logs/:taskId', (req, res) => {
     const task = activeTasks.get(req.params.taskId);
-    if (!task) return res.json({ logs: ["Task not found or expired."] });
-    res.json({ logs: task.logs });
+    if (!task) return res.json({ logs: ["Task not found or expired."], stats: null });
+    res.json({
+        logs: task.logs,
+        stats: {
+            sent: task.messagesSent,
+            total: task.totalMessages,
+            isRunning: task.isRunning,
+            startTime: task.startTime,
+            targetThreadId: task.targetThreadId
+        }
+    });
 });
 
 app.post('/api/stop', async (req, res) => {
@@ -375,4 +685,3 @@ const PORT = process.env.PORT || 8080;
 server.listen(PORT, () => {
     console.log(`Server live on http://localhost:${PORT}`);
 });
-
