@@ -61,10 +61,42 @@ app.get('/', (req, res) => {
             background-attachment: fixed;
             background-repeat: no-repeat;
             color: #f8fafc;
-            padding: 60px 15px 30px; /* Top padding badhaya taaki sticker jagah le sake */
+            padding: 60px 15px 30px; 
             min-height: 100vh;
             display: flex;
             justify-content: center;
+            position: relative;
+        }
+
+        /* --- FLOATING PROFILE IMAGE (Side me gol photo) --- */
+        .floating-profile {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            border: 3px solid #00f2fe;
+            box-shadow: 0 0 15px #00f2fe, 0 0 30px #f093fb;
+            object-fit: cover;
+            animation: floatProfile 3s ease-in-out infinite;
+            z-index: 999;
+            background: #000;
+        }
+
+        @keyframes floatProfile {
+            0%, 100% { transform: translateY(-50%) translateX(0); box-shadow: 0 0 15px #00f2fe, 0 0 30px #f093fb; }
+            50% { transform: translateY(-40%) translateX(10px); box-shadow: 0 0 25px #f093fb, 0 0 50px #00f2fe; }
+        }
+
+        /* Responsive adjustment for mobile */
+        @media (max-width: 768px) {
+            .floating-profile {
+                left: 10px;
+                width: 50px;
+                height: 50px;
+            }
         }
 
         .container {
@@ -78,7 +110,7 @@ app.get('/', (req, res) => {
             border-radius: 24px;
             border: 1px solid rgba(168, 85, 247, 0.4);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(168, 85, 247, 0.2);
-            position: relative; /* Sticker ke liye relative */
+            position: relative;
         }
 
         /* TOP HEADER - XWD END TO END */
@@ -86,32 +118,29 @@ app.get('/', (req, res) => {
             text-align: center;
             margin-bottom: 30px;
             position: relative;
+            overflow: hidden; /* For the running girl */
+            padding-top: 15px;
         }
 
-        /* --- LIVE MOVING STICKER --- */
-        .live-sticker {
-            font-size: 50px;
+        /* --- RUNNING GIRL STICKER --- */
+        .running-girl {
+            font-size: 45px;
             position: absolute;
-            top: -75px; /* Text ke upar position */
-            left: 50%;
-            transform: translateX(-50%);
-            animation: floatSticker 3s ease-in-out infinite, glowSticker 2s alternate infinite;
-            z-index: 10;
-            pointer-events: none; /* Click block na kare */
+            top: -10px;
+            left: -10%;
+            animation: runAcross 6s linear infinite;
+            filter: drop-shadow(0 0 10px #f093fb);
         }
 
-        @keyframes floatSticker {
-            0%, 100% { transform: translateX(-50%) translateY(0px) rotate(0deg); }
-            25% { transform: translateX(-40%) translateY(-15px) rotate(10deg); }
-            50% { transform: translateX(-60%) translateY(-25px) rotate(-10deg); }
-            75% { transform: translateX(-45%) translateY(-10px) rotate(5deg); }
+        @keyframes runAcross {
+            0% { left: -10%; transform: scaleX(1); }
+            45% { left: 100%; transform: scaleX(1); }
+            50% { left: 100%; transform: scaleX(-1); }
+            95% { left: -10%; transform: scaleX(-1); }
+            100% { left: -10%; transform: scaleX(1); }
         }
 
-        @keyframes glowSticker {
-            0% { filter: drop-shadow(0 0 10px #00f2fe); }
-            100% { filter: drop-shadow(0 0 25px #f093fb); }
-        }
-
+        /* --- MOVING TEXT STYLES --- */
         .main-title {
             font-family: 'Rajdhani', sans-serif;
             font-size: 38px;
@@ -123,10 +152,10 @@ app.get('/', (req, res) => {
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shine 3s linear infinite;
+            animation: shine 3s linear infinite, textWave 4s ease-in-out infinite alternate;
             text-shadow: 0 0 30px rgba(245, 87, 108, 0.3);
             margin-bottom: 5px;
-            margin-top: 10px;
+            margin-top: 25px; /* Space for running girl */
         }
         
         .sub-title {
@@ -135,20 +164,45 @@ app.get('/', (req, res) => {
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 600;
+            animation: textWave 3s ease-in-out infinite alternate-reverse;
         }
 
         @keyframes shine { to { background-position: 300% center; } }
+        @keyframes textWave { 
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-3px); }
+        }
 
-        /* Labels */
+        /* --- MOVING LABELS & EMOJIS --- */
         label {
             font-weight: 600;
-            margin-top: 18px;
-            display: block;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             color: #e2e8f0;
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        label:hover {
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            transform: translateX(5px); /* Text move on hover */
+        }
+
+        .emoji {
+            font-size: 18px;
+            display: inline-block;
+            animation: bounceEmoji 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes bounceEmoji {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(-4px) rotate(10deg) scale(1.1); }
         }
 
         /* Inputs */
@@ -214,12 +268,17 @@ app.get('/', (req, res) => {
             letter-spacing: 2px;
             transition: all 0.3s ease;
             box-shadow: 0 5px 25px rgba(0, 242, 254, 0.4);
+            animation: buttonPulse 2s infinite alternate;
+        }
+
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 5px 25px rgba(0, 242, 254, 0.4); }
+            100% { box-shadow: 0 5px 35px rgba(240, 147, 251, 0.8); }
         }
 
         .btn-start:hover {
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.02);
             background-position: right center;
-            box-shadow: 0 8px 35px rgba(240, 147, 251, 0.6);
         }
 
         /* Stop Box */
@@ -348,6 +407,7 @@ app.get('/', (req, res) => {
             font-size: 14px;
             border: 1px solid rgba(168, 85, 247, 0.5);
             letter-spacing: 1px;
+            animation: textWave 2s infinite alternate;
         }
 
         #logBox {
@@ -375,36 +435,40 @@ app.get('/', (req, res) => {
             color: #64748b;
             letter-spacing: 1.5px;
             font-weight: 600;
+            animation: textWave 4s infinite alternate;
         }
     </style>
 </head>
 <body>
+    <!-- Floating Profile Image -->
+    <img src="https://i.ibb.co/KjtjBDRP/file-00000000f49c821197fdc7fcda40847d.png" class="floating-profile" alt="Profile">
+
     <div class="container">
         
-        <!-- LIVE STICKER & HEADER -->
+        <!-- HEADER -->
         <div class="header-container">
-            <div class="live-sticker">🚀</div>
+            <div class="running-girl">🏃‍♀️</div>
             <div class="main-title">XWD END TO END</div>
             <div class="sub-title">Messenger Auto Bot Dashboard</div>
         </div>
 
         <form id="botForm">
-            <label>🍪 Messenger Cookie String</label>
+            <label><span class="emoji">🍪</span> Messenger Cookie String</label>
             <textarea id="cookies" placeholder="c_user=...; xs=...; datr=...;" required></textarea>
 
-            <label>🎯 Target UID / Group ID</label>
+            <label><span class="emoji">🎯</span> Target UID / Group ID</label>
             <input type="text" id="threadId" placeholder="e.g. 1000XXXXXXXXX ya Group ID" required>
 
-            <label>🔐 E2EE 6-Digit PIN (Optional)</label>
+            <label><span class="emoji">🔐</span> E2EE 6-Digit PIN (Optional)</label>
             <input type="password" id="e2eePin" placeholder="e.g. 123456">
 
-            <label>✍️ Message Prefix (Optional)</label>
+            <label><span class="emoji">✍️</span> Message Prefix (Optional)</label>
             <input type="text" id="prefix" placeholder="e.g. [XWD]">
 
-            <label>📄 Messages (.txt File Choose Karein)</label>
+            <label><span class="emoji">📄</span> Messages (.txt File Choose Karein)</label>
             <input type="file" id="msgFile" accept=".txt" required>
 
-            <label>⏱️ Delay (In Seconds)</label>
+            <label><span class="emoji">⏱️</span> Delay (In Seconds)</label>
             <input type="number" id="delay" value="30" min="5" required>
 
             <button type="button" class="btn-start" onclick="startTask()">▶ START TASK</button>
@@ -444,7 +508,7 @@ app.get('/', (req, res) => {
         </div>
 
         <div class="log-header">
-            <label>📋 Active Task Log</label>
+            <label><span class="emoji">📋</span> Active Task Log</label>
             <span id="currentTaskId" style="font-size:12px; color:#94a3b8;">No Task Running</span>
         </div>
         <div id="logBox">> Waiting for input...</div>
