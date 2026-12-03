@@ -61,7 +61,7 @@ app.get('/', (req, res) => {
             background-attachment: fixed;
             background-repeat: no-repeat;
             color: #f8fafc;
-            padding: 30px 15px;
+            padding: 60px 15px 30px; /* Top padding badhaya taaki sticker jagah le sake */
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -78,6 +78,7 @@ app.get('/', (req, res) => {
             border-radius: 24px;
             border: 1px solid rgba(168, 85, 247, 0.4);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(168, 85, 247, 0.2);
+            position: relative; /* Sticker ke liye relative */
         }
 
         /* TOP HEADER - XWD END TO END */
@@ -85,6 +86,30 @@ app.get('/', (req, res) => {
             text-align: center;
             margin-bottom: 30px;
             position: relative;
+        }
+
+        /* --- LIVE MOVING STICKER --- */
+        .live-sticker {
+            font-size: 50px;
+            position: absolute;
+            top: -75px; /* Text ke upar position */
+            left: 50%;
+            transform: translateX(-50%);
+            animation: floatSticker 3s ease-in-out infinite, glowSticker 2s alternate infinite;
+            z-index: 10;
+            pointer-events: none; /* Click block na kare */
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateX(-50%) translateY(0px) rotate(0deg); }
+            25% { transform: translateX(-40%) translateY(-15px) rotate(10deg); }
+            50% { transform: translateX(-60%) translateY(-25px) rotate(-10deg); }
+            75% { transform: translateX(-45%) translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes glowSticker {
+            0% { filter: drop-shadow(0 0 10px #00f2fe); }
+            100% { filter: drop-shadow(0 0 25px #f093fb); }
         }
 
         .main-title {
@@ -101,6 +126,7 @@ app.get('/', (req, res) => {
             animation: shine 3s linear infinite;
             text-shadow: 0 0 30px rgba(245, 87, 108, 0.3);
             margin-bottom: 5px;
+            margin-top: 10px;
         }
         
         .sub-title {
@@ -355,8 +381,9 @@ app.get('/', (req, res) => {
 <body>
     <div class="container">
         
-        <!-- XWD END TO END HEADER -->
+        <!-- LIVE STICKER & HEADER -->
         <div class="header-container">
+            <div class="live-sticker">🚀</div>
             <div class="main-title">XWD END TO END</div>
             <div class="sub-title">Messenger Auto Bot Dashboard</div>
         </div>
