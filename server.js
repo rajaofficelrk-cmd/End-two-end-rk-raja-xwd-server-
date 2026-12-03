@@ -41,254 +41,324 @@ app.get('/', (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Messenger Auto Bot Dashboard</title>
+    <title>XWD END TO END - Bot Dashboard</title>
+    <!-- Stylish Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
     <style>
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image:
-                linear-gradient(135deg, rgba(8, 8, 15, 0.88), rgba(20, 10, 35, 0.88)),
+            font-family: 'Outfit', sans-serif;
+            /* Background Photo with very light dark overlay for visibility */
+            background-image: 
+                linear-gradient(135deg, rgba(5, 5, 10, 0.45), rgba(15, 5, 25, 0.55)),
                 url('https://i.ibb.co/KjtjBDRP/file-00000000f49c821197fdc7fcda40847d.png');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
-            color: #e1e1e6;
-            padding: 20px;
-            margin: 0;
+            color: #f8fafc;
+            padding: 30px 15px;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
         }
+
         .container {
-            max-width: 760px;
-            margin: 0 auto;
-            background: rgba(15, 15, 25, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 28px;
-            border-radius: 20px;
-            border: 1px solid rgba(139, 92, 246, 0.45);
-            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.25), 0 0 60px rgba(236, 72, 153, 0.12);
+            width: 100%;
+            max-width: 750px;
+            /* Premium Glassmorphism */
+            background: rgba(15, 15, 25, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 35px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(168, 85, 247, 0.2);
         }
-        h2 {
+
+        /* TOP HEADER - XWD END TO END */
+        .header-container {
             text-align: center;
-            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899, #f59e0b);
-            background-size: 200% auto;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .main-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #f093fb, #f5576c);
+            background-size: 300% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 0 0 22px;
-            font-size: 26px;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            animation: shine 4s linear infinite;
+            animation: shine 3s linear infinite;
+            text-shadow: 0 0 30px rgba(245, 87, 108, 0.3);
+            margin-bottom: 5px;
         }
-        @keyframes shine { to { background-position: 200% center; } }
-        label {
-            font-weight: 700;
-            margin-top: 15px;
-            display: block;
-            color: #c084fc;
-            font-size: 12px;
+        
+        .sub-title {
+            font-size: 14px;
+            color: #a78bfa;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            font-weight: 600;
         }
+
+        @keyframes shine { to { background-position: 300% center; } }
+
+        /* Labels */
+        label {
+            font-weight: 600;
+            margin-top: 18px;
+            display: block;
+            color: #e2e8f0;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Inputs */
         input, textarea {
             width: 100%;
-            padding: 11px 14px;
-            margin-top: 6px;
-            border-radius: 10px;
+            padding: 14px 16px;
+            margin-top: 8px;
+            border-radius: 12px;
             border: 1px solid rgba(139, 92, 246, 0.3);
-            background: rgba(39, 39, 58, 0.65);
+            background: rgba(10, 10, 15, 0.7);
             color: #fff;
-            box-sizing: border-box;
-            transition: all 0.2s;
-            font-family: inherit;
-            font-size: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
         }
+
         input:focus, textarea:focus {
             outline: none;
-            border-color: #a855f7;
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
-            background: rgba(39, 39, 58, 0.9);
+            border-color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3), inset 0 2px 4px rgba(0,0,0,0.5);
+            background: rgba(15, 15, 25, 0.9);
         }
-        textarea { height: 90px; resize: vertical; }
-        input[type="file"] { padding: 8px; cursor: pointer; }
+
+        textarea { height: 95px; resize: vertical; }
+        
+        input[type="file"] { 
+            padding: 10px; 
+            cursor: pointer; 
+            background: rgba(20, 20, 30, 0.8);
+        }
+        
         input[type="file"]::file-selector-button {
-            background: linear-gradient(90deg, #0084ff, #a855f7);
-            color: #fff;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: #000;
             border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: 700;
-            margin-right: 12px;
+            font-weight: 800;
+            margin-right: 15px;
+            transition: transform 0.2s;
         }
+
+        input[type="file"]::file-selector-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Start Button */
         .btn-start {
-            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899);
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #f093fb);
             background-size: 200% auto;
-            color: white;
+            color: #0f0f12;
             width: 100%;
-            margin-top: 22px;
-            padding: 14px;
+            margin-top: 25px;
+            padding: 16px;
             border: none;
-            border-radius: 10px;
-            font-weight: 900;
+            border-radius: 12px;
+            font-weight: 800;
+            font-family: 'Rajdhani', sans-serif;
             cursor: pointer;
-            font-size: 15px;
-            letter-spacing: 1.5px;
-            transition: all 0.25s;
-            box-shadow: 0 4px 24px rgba(168, 85, 247, 0.4);
+            font-size: 18px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(0, 242, 254, 0.4);
         }
+
         .btn-start:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             background-position: right center;
-            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 8px 35px rgba(240, 147, 251, 0.6);
         }
+
+        /* Stop Box */
+        .stop-box {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 12px;
+        }
+
+        .stop-box input {
+            margin-top: 0;
+            flex: 1;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
         .btn-stop {
             background: linear-gradient(90deg, #ef4444, #f97316);
             color: white;
-            padding: 11px 18px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 10px;
-            font-weight: 900;
+            border-radius: 12px;
+            font-weight: 800;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
             cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
         }
-        .btn-stop:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5); }
-        .stop-box {
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(139, 92, 246, 0.25);
-            display: flex;
-            gap: 10px;
+
+        .btn-stop:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.6); 
         }
-        .stop-box input { margin-top: 0; flex: 1; }
 
         /* Stats Panel */
         .stats-panel {
             display: none;
-            margin-top: 22px;
-            padding: 16px;
-            background: rgba(168, 85, 247, 0.07);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            border-radius: 14px;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(15, 15, 25, 0.8);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 16px;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .stats-panel.active { display: grid; animation: fadeIn 0.4s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stats-panel.active { 
+            display: grid; 
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
         .stat-card {
-            background: linear-gradient(135deg, rgba(0, 132, 255, 0.13), rgba(168, 85, 247, 0.13));
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            padding: 12px 14px;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 12px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.15s;
+            transition: all 0.3s;
         }
-        .stat-card:hover { transform: translateY(-2px); }
+
+        .stat-card:hover { 
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
         .stat-card::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #0084ff, #a855f7, #ec4899);
+            height: 2px;
+            background: linear-gradient(90deg, #00f2fe, #f093fb);
         }
+
         .stat-label {
-            font-size: 10px;
-            color: #a1a1aa;
+            font-size: 11px;
+            color: #94a3b8;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-bottom: 5px;
-            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
         }
+
         .stat-value {
-            font-size: 18px;
-            font-weight: 900;
-            background: linear-gradient(90deg, #38bdf8, #c084fc);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #00f2fe;
             word-break: break-all;
             line-height: 1.2;
-        }
-        .stat-value.small { font-size: 13px; }
-        .stat-value.green { background: linear-gradient(90deg, #22c55e, #4ade80); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .stat-value.red { background: linear-gradient(90deg, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .stat-value.orange { background: linear-gradient(90deg, #f59e0b, #fbbf24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-
-        .live-dot {
-            display: inline-block;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            margin-right: 6px;
-            box-shadow: 0 0 8px #22c55e;
-            animation: pulse 1.2s infinite;
-            vertical-align: middle;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
         }
 
-        #logBox {
-            margin-top: 18px;
-            background: rgba(5, 5, 10, 0.92);
-            padding: 14px;
-            height: 200px;
-            overflow-y: auto;
-            border-radius: 10px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.6;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            color: #22c55e;
-            box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.05);
-        }
-        #logBox::-webkit-scrollbar { width: 6px; }
-        #logBox::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7, #ec4899); border-radius: 3px; }
-        #logBox::-webkit-scrollbar-track { background: transparent; }
+        .stat-value.small { font-size: 15px; }
+        .stat-value.green { color: #4ade80; text-shadow: 0 0 10px rgba(74, 222, 128, 0.4); }
+        .stat-value.red { color: #f87171; text-shadow: 0 0 10px rgba(248, 113, 113, 0.4); }
+        .stat-value.orange { color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
 
-        .task-badge {
-            background: linear-gradient(90deg, #0084ff, #a855f7);
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: 900;
-            font-size: 11px;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 12px rgba(168, 85, 247, 0.5);
-        }
-        .log-label {
+        /* Log Box */
+        .log-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 20px;
+            margin-top: 30px;
+            margin-bottom: 10px;
         }
-        .log-label label { margin: 0; }
-        .header-line {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 22px;
+
+        .log-header label { margin: 0; }
+
+        .task-badge {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            letter-spacing: 1px;
         }
+
+        #logBox {
+            background: #050508;
+            padding: 18px;
+            height: 220px;
+            overflow-y: auto;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: #38bdf8;
+            box-shadow: inset 0 0 30px rgba(0, 242, 254, 0.05);
+        }
+
+        #logBox::-webkit-scrollbar { width: 6px; }
+        #logBox::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 4px; }
+        #logBox::-webkit-scrollbar-track { background: transparent; }
+
         .footer {
             text-align: center;
-            margin-top: 20px;
-            font-size: 11px;
-            color: #52525b;
-            letter-spacing: 1px;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #64748b;
+            letter-spacing: 1.5px;
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header-line">
-            <h2>🚀 Messenger Auto Bot</h2>
+        
+        <!-- XWD END TO END HEADER -->
+        <div class="header-container">
+            <div class="main-title">XWD END TO END</div>
+            <div class="sub-title">Messenger Auto Bot Dashboard</div>
         </div>
 
         <form id="botForm">
@@ -302,7 +372,7 @@ app.get('/', (req, res) => {
             <input type="password" id="e2eePin" placeholder="e.g. 123456">
 
             <label>✍️ Message Prefix (Optional)</label>
-            <input type="text" id="prefix" placeholder="e.g. [DevilX]">
+            <input type="text" id="prefix" placeholder="e.g. [XWD]">
 
             <label>📄 Messages (.txt File Choose Karein)</label>
             <input type="file" id="msgFile" accept=".txt" required>
@@ -314,7 +384,7 @@ app.get('/', (req, res) => {
         </form>
 
         <div class="stop-box">
-            <input type="text" id="stopTaskId" placeholder="Enter Task ID to stop (e.g. TASK-123456)">
+            <input type="text" id="stopTaskId" placeholder="Enter Task ID to stop (TASK-123456)">
             <button type="button" class="btn-stop" onclick="stopTask()">⏹ STOP</button>
         </div>
 
@@ -346,13 +416,13 @@ app.get('/', (req, res) => {
             </div>
         </div>
 
-        <div class="log-label">
+        <div class="log-header">
             <label>📋 Active Task Log</label>
-            <span id="currentTaskId" style="font-size:12px;color:#a1a1aa;">No Task Running</span>
+            <span id="currentTaskId" style="font-size:12px; color:#94a3b8;">No Task Running</span>
         </div>
-        <div id="logBox">Waiting for input...</div>
+        <div id="logBox">> Waiting for input...</div>
 
-        <div class="footer">POWERED BY PLAYWRIGHT · v2.0</div>
+        <div class="footer">POWERED BY XWD · v2.0</div>
     </div>
 
     <script>
@@ -436,7 +506,7 @@ app.get('/', (req, res) => {
             const data = await res.json();
             if (data.logs) {
                 const logBox = document.getElementById('logBox');
-                logBox.innerHTML = data.logs.map(l => '<div>' + l + '</div>').join('');
+                logBox.innerHTML = data.logs.map(l => '<div>> ' + l + '</div>').join('');
                 logBox.scrollTop = logBox.scrollHeight;
             }
             if (data.stats) {
